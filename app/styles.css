@@ -1,0 +1,68 @@
+:root{
+  --bg:#0E1117; --panel:#161B24; --panel-2:#1C232E; --line:#262E3A;
+  --ink:#E6EAF0; --ink-soft:#9AA4B2; --ink-faint:#6B7484;
+  --accent:#3B82F6; --danger:#EF4444; --warn:#F59E0B; --ok:#10B981;
+  --mono:'IBM Plex Mono',monospace; --disp:'Space Grotesk',sans-serif; --body:'Inter',sans-serif;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:14px}
+h1,h2,h3{font-family:var(--disp);margin:0}
+.mono{font-family:var(--mono)}
+
+.topbar{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;
+  padding:20px 28px;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.topbar h1{font-size:1.3rem;font-weight:700}
+.sub{margin:4px 0 0;color:var(--ink-soft);font-size:.85rem}
+.controls{display:flex;align-items:center;gap:16px}
+.controls label{display:flex;align-items:center;gap:10px;color:var(--ink-soft);font-size:.85rem}
+.controls input[type=range]{accent-color:var(--accent);width:160px}
+#seuilVal{color:var(--ink);min-width:38px}
+button{background:var(--accent);color:#fff;border:0;border-radius:8px;padding:9px 16px;
+  font-family:var(--body);font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.08)}
+
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;padding:22px 28px}
+.kpi{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px 18px;
+  display:flex;flex-direction:column;gap:8px}
+.kpi.alert{border-color:#5b2330;background:linear-gradient(180deg,#1d141a,var(--panel))}
+.kpi-lab{color:var(--ink-faint);font-size:.78rem;text-transform:uppercase;letter-spacing:.04em}
+.kpi-val{font-family:var(--disp);font-size:1.7rem;font-weight:600}
+.kpi.alert .kpi-val{color:var(--danger)}
+
+.status{color:var(--warn);padding:0 28px;min-height:18px;font-size:.85rem}
+
+.grid{display:grid;grid-template-columns:1.7fr 1fr;gap:16px;padding:0 28px 28px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:18px}
+.panel h2{font-size:1rem;font-weight:600;margin-bottom:14px}
+.table-wrap{overflow:auto;max-height:62vh}
+table{width:100%;border-collapse:collapse;font-size:.85rem}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{position:sticky;top:0;background:var(--panel);color:var(--ink-faint);font-weight:600;
+  font-size:.72rem;text-transform:uppercase;letter-spacing:.04em}
+td.num,th.num{text-align:right;font-family:var(--mono)}
+tbody tr{cursor:pointer}
+tbody tr:hover{background:var(--panel-2)}
+.score{font-family:var(--mono);font-weight:600}
+.badge{display:inline-block;padding:2px 7px;border-radius:5px;font-size:.7rem;font-weight:600}
+.badge.fraude{background:#3a1620;color:#fca5a5}
+.tag-type{font-family:var(--mono);font-size:.78rem;color:var(--ink-soft)}
+
+.drawer{position:fixed;top:0;right:-460px;width:440px;max-width:92vw;height:100vh;background:var(--panel);
+  border-left:1px solid var(--line);transition:right .25s ease;z-index:30;overflow:auto;padding:0 22px 22px}
+.drawer.open{right:0}
+.drawer-head{display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;
+  background:var(--panel);padding:18px 0;border-bottom:1px solid var(--line)}
+.drawer-head button{background:transparent;color:var(--ink-soft);font-size:1.4rem;padding:0 6px}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.5);opacity:0;pointer-events:none;
+  transition:opacity .25s;z-index:25}
+.overlay.show{opacity:1;pointer-events:auto}
+.det-row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--line)}
+.det-row span:first-child{color:var(--ink-faint)}
+.det-row span:last-child{font-family:var(--mono)}
+.gauge{margin:16px 0;height:10px;border-radius:6px;background:var(--panel-2);overflow:hidden}
+.gauge > div{height:100%;background:linear-gradient(90deg,var(--ok),var(--warn),var(--danger))}
+.signal{display:inline-block;margin:4px 6px 0 0;padding:4px 9px;border-radius:6px;font-size:.78rem;
+  background:var(--panel-2);border:1px solid var(--line)}
+.signal.on{background:#3a1620;border-color:#5b2330;color:#fca5a5}
+
+@media (max-width:980px){.kpis{grid-template-columns:repeat(2,1fr)}.grid{grid-template-columns:1fr}}

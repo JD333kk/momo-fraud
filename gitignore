@@ -1,0 +1,22 @@
+# Données volumineuses — à télécharger depuis Kaggle, jamais committées
+data/*.csv
+data/*.parquet
+!data/.gitkeep
+
+# Secrets — ne jamais committer un .env réel (garder seulement .env.example)
+.env
+
+# Artefacts générés par les notebooks
+ml/model_fraude.joblib
+ml/scores.csv
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+
+# Système
+.DS_Store
+Thumbs.db

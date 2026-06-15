@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surveillance fraude — Mobile Money</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="topbar">
+  <div>
+    <h1>Surveillance fraude · Mobile Money</h1>
+    <p class="sub">File d'alertes priorisée par le modèle — transactions les plus risquées en premier</p>
+  </div>
+  <div class="controls">
+    <label>Seuil de score
+      <input type="range" id="seuil" min="0" max="1" step="0.01" value="0.50">
+      <span id="seuilVal" class="mono">0.50</span>
+    </label>
+    <button id="refresh">Actualiser</button>
+  </div>
+</header>
+
+<section class="kpis">
+  <div class="kpi"><span class="kpi-lab">Transactions surveillées</span><span class="kpi-val" id="k-tx">—</span></div>
+  <div class="kpi alert"><span class="kpi-lab">Alertes au seuil</span><span class="kpi-val" id="k-al">—</span></div>
+  <div class="kpi"><span class="kpi-lab">Exposition (montant à risque)</span><span class="kpi-val" id="k-expo">—</span></div>
+  <div class="kpi"><span class="kpi-lab">Taux de fraude (étiquettes)</span><span class="kpi-val" id="k-taux">—</span></div>
+</section>
+
+<p id="status" class="status"></p>
+
+<section class="grid">
+  <div class="panel table-panel">
+    <h2>File d'alertes</h2>
+    <div class="table-wrap">
+      <table id="alerts">
+        <thead><tr>
+          <th>ID</th><th>Type</th><th class="num">Montant</th>
+          <th>Émetteur</th><th>Destinataire</th><th class="num">Score</th><th></th>
+        </tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </div>
+  <div class="panel">
+    <h2>Montant à risque par type</h2>
+    <canvas id="chart" height="220"></canvas>
+  </div>
+</section>
+
+<div id="drawer" class="drawer">
+  <div class="drawer-head">
+    <h3>Détail de la transaction</h3>
+    <button id="closeDrawer">×</button>
+  </div>
+  <div id="drawer-body"></div>
+</div>
+<div id="overlay" class="overlay"></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.min.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
